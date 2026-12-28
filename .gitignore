@@ -1,0 +1,21 @@
+# Dependencies (recreated by "npm install")
+node_modules/
+
+# Build output (recreated by "npm run build" / "nest build")
+dist/
+*.tsbuildinfo
+
+# Secrets: real JWT secret and database settings. .env.example is the template that IS pushed.
+.env
+.env.*
+!.env.example
+
+# Logs and test output
+*.log
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

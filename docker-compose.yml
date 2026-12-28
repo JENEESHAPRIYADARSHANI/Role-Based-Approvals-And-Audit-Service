@@ -1,0 +1,17 @@
+# PostgreSQL only. Port 5433 is used so it does not clash with a local PostgreSQL on 5432.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: approvals
+      POSTGRES_PASSWORD: approvals_local
+      POSTGRES_DB: approvals
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U approvals"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  db-data:
